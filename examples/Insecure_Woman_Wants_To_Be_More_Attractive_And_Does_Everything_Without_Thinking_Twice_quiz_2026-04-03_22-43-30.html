@@ -1,0 +1,351 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: The Insecure Woman's Pursuit</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .meta {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .question-card {
+            background: #fafafa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .question-card:hover {
+            background: #f5f5f5;
+            transform: translateX(5px);
+        }
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .option {
+            display: block;
+            padding: 10px;
+            margin: 8px 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option:hover {
+            background: #e8e8ff;
+            border-color: #667eea;
+        }
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        .answer-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #ddd;
+            display: none;
+        }
+        .answer-section.show {
+            display: block;
+        }
+        .explanation {
+            background: #e7f3ff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        .score {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 10px;
+        }
+        .hidden { display: none; }
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            .question-text { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz: The Insecure Woman's Pursuit</h1>
+        <div class="meta">
+            <strong>Source:</strong> Insecure Woman Wants To Be More Attractive And Does Everything Without Thinking Twice<br>
+            <strong>Channel:</strong> Film Recaps<br>
+            <strong>Questions:</strong> 10 | 
+            <strong>Difficulty:</strong> Medium |
+            <strong>Time:</strong> 2026-04-03 22:43:31
+        </div>
+        
+        <div style="text-align: center; margin: 20px 0;">
+            <button onclick="showAnswers()">Show All Answers</button>
+            <button onclick="hideAnswers()">Hide All Answers</button>
+            <button onclick="calculateScore()">Calculate Score</button>
+        </div>
+        
+        <div id="questions-container">            <div class="question-card" data-qid="0" data-correct="1">
+                <div class="question-text">1. In this scene, what is the primary emotional state of the woman in the movie?</div>                <div class="option" data-opt="0" onclick="selectOption(this)">
+                    <strong>A.</strong> She feels completely secure and confident.
+                </div>                <div class="option" data-opt="1" onclick="selectOption(this)">
+                    <strong>B.</strong> Her desire for change creates a sense of insecurity.
+                </div>                <div class="option" data-opt="2" onclick="selectOption(this)">
+                    <strong>C.</strong> The situation is chaotic and unmanageable.
+                </div>                <div class="option" data-opt="3" onclick="selectOption(this)">
+                    <strong>D.</strong> She is indifferent about her feelings.
+                </div>                <div class="answer-section" id="answer-0">
+                    <div class="explanation">
+                        <strong>Correct Answer:</strong> B<br>
+                        <strong>Explanation:</strong> The woman's internal conflict drives the narrative; her lack of confidence manifests as a desperate need for external validation or change.
+                    </div>
+                </div>
+            </div>            <div class="question-card" data-qid="1" data-correct="1">
+                <div class="question-text">2. How does the character's motivation manifest in her actions throughout the film?</div>                <div class="option" data-opt="0" onclick="selectOption(this)">
+                    <strong>A.</strong> She acts purely out of ego to prove something she didn't know.
+                </div>                <div class="option" data-opt="1" onclick="selectOption(this)">
+                    <strong>B.</strong> Her actions are calculated and driven by a desire to impress others or achieve success.
+                </div>                <div class="option" data-opt="2" onclick="selectOption(this)">
+                    <strong>C.</strong> She is trying to escape her difficult circumstances entirely.
+                </div>                <div class="option" data-opt="3" onclick="selectOption(this)">
+                    <strong>D.</strong> There is no specific plot point linking these actions.
+                </div>                <div class="answer-section" id="answer-1">
+                    <div class="explanation">
+                        <strong>Correct Answer:</strong> B<br>
+                        <strong>Explanation:</strong> The character's behavior suggests a strategic approach rather than random acts of desperation; she appears to understand the stakes or goals behind her choices.
+                    </div>
+                </div>
+            </div>            <div class="question-card" data-qid="2" data-correct="1">
+                <div class="question-text">3. Which specific aspect of her appearance is highlighted as central to her insecurity?</div>                <div class="option" data-opt="0" onclick="selectOption(this)">
+                    <strong>A.</strong> Her ability to speak with great authority.
+                </div>                <div class="option" data-opt="1" onclick="selectOption(this)">
+                    <strong>B.</strong> She feels a lack of attractiveness, prompting her need for more.
+                </div>                <div class="option" data-opt="2" onclick="selectOption(this)">
+                    <strong>C.</strong> The contrast between the rich city setting and her background.
+                </div>                <div class="option" data-opt="3" onclick="selectOption(this)">
+                    <strong>D.</strong> Her physical health or appearance.
+                </div>                <div class="answer-section" id="answer-2">
+                    <div class="explanation">
+                        <strong>Correct Answer:</strong> B<br>
+                        <strong>Explanation:</strong> The recurring theme is that she believes she lacks the necessary allure to be attractive enough to succeed in high-profile situations.
+                    </div>
+                </div>
+            </div>            <div class="question-card" data-qid="3" data-correct="0">
+                <div class="question-text">4. What internal conflict arises from her desire for better looks?</div>                <div class="option" data-opt="0" onclick="selectOption(this)">
+                    <strong>A.</strong> She fears losing her identity if she changes her appearance.
+                </div>                <div class="option" data-opt="1" onclick="selectOption(this)">
+                    <strong>B.</strong> She is eager to improve her image and feels a rush of excitement.
+                </div>                <div class="option" data-opt="2" onclick="selectOption(this)">
+                    <strong>C.</strong> The society around her judges her based on her looks alone.
+                </div>                <div class="option" data-opt="3" onclick="selectOption(this)">
+                    <strong>D.</strong> Her insecurity only manifests during the movie's climax.
+                </div>                <div class="answer-section" id="answer-3">
+                    <div class="explanation">
+                        <strong>Correct Answer:</strong> A<br>
+                        <strong>Explanation:</strong> This question highlights the tension between her desire for perfection and fear of rejection or abandonment due to perceived inadequacy.
+                    </div>
+                </div>
+            </div>            <div class="question-card" data-qid="4" data-correct="2">
+                <div class="question-text">5. The narrative suggests that her pursuit is more than just vanity.</div>                <div class="option" data-opt="0" onclick="selectOption(this)">
+                    <strong>A.</strong> No, it's purely about social climbing or power.
+                </div>                <div class="option" data-opt="1" onclick="selectOption(this)">
+                    <strong>B.</strong> Yes, but only in the first act of the movie.
+                </div>                <div class="option" data-opt="2" onclick="selectOption(this)">
+                    <strong>C.</strong> Her actions are a mix of desire and fear of judgment from others.
+                </div>                <div class="option" data-opt="3" onclick="selectOption(this)">
+                    <strong>D.</strong> She never acts on this drive in other parts of the film.
+                </div>                <div class="answer-section" id="answer-4">
+                    <div class="explanation">
+                        <strong>Correct Answer:</strong> C<br>
+                        <strong>Explanation:</strong> The character's behavior evolves as she faces obstacles, indicating that her pursuit is influenced by both internal needs and external social dynamics.
+                    </div>
+                </div>
+            </div>            <div class="question-card" data-qid="5" data-correct="2">
+                <div class="question-text">6. How does the setting influence the woman's feelings of insecurity?</div>                <div class="option" data-opt="0" onclick="selectOption(this)">
+                    <strong>A.</strong> The setting is beautiful but isolating.
+                </div>                <div class="option" data-opt="1" onclick="selectOption(this)">
+                    <strong>B.</strong> She feels more secure in the luxurious environment she lives in.
+                </div>                <div class="option" data-opt="2" onclick="selectOption(this)">
+                    <strong>C.</strong> The contrast between her wealth and the poverty around her highlights her need for attention.
+                </div>                <div class="option" data-opt="3" onclick="selectOption(this)">
+                    <strong>D.</strong> Nothing sets her apart from other characters.
+                </div>                <div class="answer-section" id="answer-5">
+                    <div class="explanation">
+                        <strong>Correct Answer:</strong> C<br>
+                        <strong>Explanation:</strong> The juxtaposition of her affluent lifestyle with the surrounding poverty serves as a powerful visual metaphor for her insecurity regarding social acceptance.
+                    </div>
+                </div>
+            </div>            <div class="question-card" data-qid="6" data-correct="1">
+                <div class="question-text">7. Which character trait is most likely to cause her internal doubt?</div>                <div class="option" data-opt="0" onclick="selectOption(this)">
+                    <strong>A.</strong> Her previous experiences in the film.
+                </div>                <div class="option" data-opt="1" onclick="selectOption(this)">
+                    <strong>B.</strong> A lack of confidence in her own judgment, leading her to compare herself to others.
+                </div>                <div class="option" data-opt="2" onclick="selectOption(this)">
+                    <strong>C.</strong> The presence of other women who are more attractive than she is.
+                </div>                <div class="option" data-opt="3" onclick="selectOption(this)">
+                    <strong>D.</strong> She has always felt like a successful person.
+                </div>                <div class="answer-section" id="answer-6">
+                    <div class="explanation">
+                        <strong>Correct Answer:</strong> B<br>
+                        <strong>Explanation:</strong> Comparing herself to the world's standards for attractiveness and past experiences with success fuels her persistent doubts about worth.
+                    </div>
+                </div>
+            </div>            <div class="question-card" data-qid="7" data-correct="1">
+                <div class="question-text">8. What is the ultimate goal of the character described in this scene?</div>                <div class="option" data-opt="0" onclick="selectOption(this)">
+                    <strong>A.</strong> To escape her current life entirely.
+                </div>                <div class="option" data-opt="1" onclick="selectOption(this)">
+                    <strong>B.</strong> To seek validation from a specific individual or group to improve her status.
+                </div>                <div class="option" data-opt="2" onclick="selectOption(this)">
+                    <strong>C.</strong> To become completely invisible to society.
+                </div>                <div class="option" data-opt="3" onclick="selectOption(this)">
+                    <strong>D.</strong> She knows she has already achieved success.
+                </div>                <div class="answer-section" id="answer-7">
+                    <div class="explanation">
+                        <strong>Correct Answer:</strong> B<br>
+                        <strong>Explanation:</strong> Her actions indicate a pursuit for external affirmation; she is looking for someone or something that can validate her desire for change and attractiveness.
+                    </div>
+                </div>
+            </div>            <div class="question-card" data-qid="8" data-correct="0">
+                <div class="question-text">9. How does the transition from this scene to the next one likely impact her motivation?</div>                <div class="option" data-opt="0" onclick="selectOption(this)">
+                    <strong>A.</strong> It solidifies her belief that she needs more.
+                </div>                <div class="option" data-opt="1" onclick="selectOption(this)">
+                    <strong>B.</strong> The new situation offers a better opportunity for change, making it easier for her.
+                </div>                <div class="option" data-opt="2" onclick="selectOption(this)">
+                    <strong>C.</strong> She feels a sudden shift in her personality or outlook.
+                </div>                <div class="option" data-opt="3" onclick="selectOption(this)">
+                    <strong>D.</strong> Her desire is no longer strong as the story progresses.
+                </div>                <div class="answer-section" id="answer-8">
+                    <div class="explanation">
+                        <strong>Correct Answer:</strong> A<br>
+                        <strong>Explanation:</strong> As she moves through the narrative, her desperation likely intensifies because the circumstances surrounding her change and reveal more details about her insecurity.
+                    </div>
+                </div>
+            </div>            <div class="question-card" data-qid="9" data-correct="2">
+                <div class="question-text">10. What social expectation is being tested by this character?</div>                <div class="option" data-opt="0" onclick="selectOption(this)">
+                    <strong>A.</strong> Women are not supposed to look good enough to be successful.
+                </div>                <div class="option" data-opt="1" onclick="selectOption(this)">
+                    <strong>B.</strong> Men should judge women based on their looks and values them accordingly.
+                </div>                <div class="option" data-opt="2" onclick="selectOption(this)">
+                    <strong>C.</strong> The movie explores themes of beauty standards that have been ignored for long time.
+                </div>                <div class="option" data-opt="3" onclick="selectOption(this)">
+                    <strong>D.</strong> Her insecurity is unrelated to societal norms.
+                </div>                <div class="answer-section" id="answer-9">
+                    <div class="explanation">
+                        <strong>Correct Answer:</strong> C<br>
+                        <strong>Explanation:</strong> This question challenges the viewer's understanding of how attractiveness is viewed by men and women in society versus within the film's narrative.
+                    </div>
+                </div>
+            </div>        </div>
+    </div>
+    
+    <script>
+        var selectedAnswers = new Array(10).fill(null);
+        
+        function selectOption(element) {
+            var questionCard = element.closest('.question-card');
+            var qid = parseInt(questionCard.dataset.qid);
+            var selectedOpt = parseInt(element.dataset.opt);
+            
+            var allOptions = questionCard.querySelectorAll('.option');
+            for (var i = 0; i < allOptions.length; i++) {
+                allOptions[i].classList.remove('correct', 'incorrect');
+                allOptions[i].style.background = '';
+            }
+            
+            if (selectedOpt === parseInt(questionCard.dataset.correct)) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('incorrect');
+            }
+            
+            selectedAnswers[qid] = selectedOpt;
+        }
+        
+        function showAnswers() {
+            for (var i = 0; i < 10; i++) {
+                var answerDiv = document.getElementById('answer-' + i);
+                answerDiv.classList.add('show');
+            }
+        }
+        
+        function hideAnswers() {
+            for (var i = 0; i < 10; i++) {
+                var answerDiv = document.getElementById('answer-' + i);
+                answerDiv.classList.remove('show');
+            }
+        }
+        
+        function calculateScore() {
+            var score = 0;
+            for (var i = 0; i < 10; i++) {
+                var questionCard = document.querySelector('.question-card[data-qid="' + i + '"]');
+                var correct = parseInt(questionCard.dataset.correct);
+                if (selectedAnswers[i] === correct) {
+                    score++;
+                }
+            }
+            
+            var percentage = (score / 10 * 100).toFixed(1);
+            var message = "You scored " + score + " out of 10 (" + percentage + "%)\n";
+            
+            if (percentage >= 90) message += "Excellent! Mastery level!";
+            else if (percentage >= 70) message += "Good job! You understood well.";
+            else if (percentage >= 50) message += "Not bad! Review the material again.";
+            else message += "Keep studying! Watch the video again.";
+            
+            alert(message);
+        }
+    </script>
+</body>
+</html>
